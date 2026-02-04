@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine Protocol</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  font-family: "Segoe UI", Arial, sans-serif;
+
+  /* Dark tech background */
+  background: radial-gradient(circle at top, #0a1a2f, #000814);
+  color: white;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Animated grid */
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,150,255,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,0,80,0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+  animation: gridMove 20s linear infinite;
+}
+
+@keyframes gridMove {
+  from { background-position: 0 0; }
+  to { background-position: 400px 400px; }
+}
+
+.container {
+  position: relative;
+  z-index: 2;
+  background: rgba(0,0,0,0.6);
+  padding: 50px 60px;
+  border-radius: 25px;
+  text-align: center;
+  box-shadow:
+    0 0 25px rgba(0,140,255,0.4),
+    0 0 35px rgba(255,0,80,0.3);
+}
+
+h1 {
+  font-size: 36px;
+  margin-bottom: 30px;
+  text-shadow: 0 0 10px #0096ff, 0 0 15px #ff0050;
+}
+
+button {
+  font-size: 20px;
+  padding: 12px 40px;
+  margin: 15px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  color: white;
+  transition: 0.3s;
+}
+
+#yes {
+  background: linear-gradient(135deg, #007bff, #00c6ff);
+  box-shadow: 0 0 15px #0096ff;
+}
+
+#yes:hover {
+  transform: scale(1.1);
+}
+
+#no {
+  background: linear-gradient(135deg, #ff0033, #ff4d6d);
+  box-shadow: 0 0 15px #ff0050;
+}
+
+#no:hover {
+  transform: scale(1.1);
+}
+
+#result {
+  margin-top: 25px;
+  font-size: 26px;
+}
+
+/* Hearts */
+.heart {
+  position: absolute;
+  bottom: -20px;
+  animation: floatUp 6s linear forwards;
+}
+
+@keyframes floatUp {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-900px);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>💙❤️ WILL YOU BE MY VALENTINE? ❤️💙</h1>
+
+  <button id="yes" onclick="answer('YES')">YES</button>
+  <button id="no" onclick="answer('NO')">NO</button>
+
+  <div id="result"></div>
+</div>
+
+<script>
+/* PUT YOUR NUMBER HERE (country code, no +) */
+const phoneNumber = "2547XXXXXXXX";
+
+function answer(choice) {
+  document.getElementById("result").innerHTML =
+    choice === "YES"
+      ? "💙 CONNECTION ACCEPTED ❤️"
+      : "💔 CONNECTION REJECTED";
+
+  const message = encodeURIComponent(
+    "Valentine Protocol Result: " + choice + " ❤️💙"
+  );
+
+  window.open(`https://wa.me/${phoneNumber}?text=${message}`, "_blank");
+}
+
+/* Neon hearts */
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+
+  const colors = ["#00c6ff", "#ff0050"];
+  heart.style.color = colors[Math.floor(Math.random()*2)];
+  heart.innerHTML = "❤";
+
+  heart.style.left = Math.random() * window.innerWidth + "px";
+  heart.style.fontSize = Math.random() * 25 + 15 + "px";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 6000);
+}
+
+setInterval(createHeart, 250);
+</script>
+
+</body>
+</html>
